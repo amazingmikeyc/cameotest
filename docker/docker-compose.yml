@@ -1,0 +1,31 @@
+services:
+    sql:
+        image: mysql
+        restart: always
+        environment:
+            MYSQL_DATABASE: cameotest
+            MYSQL_PASSWORD: p@ssword
+            MYSQL_ROOT_PASSWORD: p@ssword
+            MYSQL_USER: user
+        ports:
+            -   "3306:3306"
+        volumes:
+            - ../storage/mysql:/var/lib/mysql
+        networks:
+            - cameo
+
+    web:
+        image: shinsenter/laravel:latest
+        ports:
+            - "8000:80"
+        volumes:
+            - ../:/var/www/html
+        environment:
+            APP_USER: "mike"
+            APP_GROUP: "mike"
+        networks:
+            - cameo
+
+networks:
+    cameo:
+        driver: bridge
