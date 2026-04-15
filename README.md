@@ -14,4 +14,5 @@ Key things I was going for
 Things I'd improve
 1. My tests are repetitive and not that comprehensive; I would be much smarter re: dataProviders etc to get all the combinations of inputs/outputs
 2. The tests aren't checking that the data is actually correct. This is mainly because my seeders randomised data. What I probably should have done initially is been more deliberate about the data I seeded so I had some numbers to compare for the testing.
+3. The route is just defined as a whole URL in web.php, rather than one in api.php or a place that reflects it's hierarchy with the right middleware etc.
 
